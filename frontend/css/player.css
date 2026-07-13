@@ -1,0 +1,174 @@
+/* ═══════════════════════════════════════════
+   CineVerse — Player CSS (iframe embed)
+═══════════════════════════════════════════ */
+
+.player-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+}
+
+.player-overlay.hidden {
+  display: none;
+}
+
+/* ── Header del player ── */
+.player-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.player-header button#playerClose {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.player-header button#playerClose:hover,
+.player-header button#playerClose:focus {
+  background: rgba(255,255,255,0.25);
+  outline: none;
+}
+
+#playerTitle {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Selector de fuente ── */
+.player-source-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.player-source-selector span {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.src-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #ccc;
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.src-btn:hover,
+.src-btn:focus {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  outline: none;
+}
+
+.src-btn.active {
+  background: #e50914;
+  border-color: #e50914;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Contenedor del iframe ── */
+.iframe-container {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#mainPlayer {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #000;
+}
+
+/* ── Spinner ── */
+.player-spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.85);
+  z-index: 5;
+  gap: 16px;
+}
+
+.player-spinner p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255,255,255,0.1);
+  border-top-color: #e50914;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive TV ── */
+@media (max-width: 768px) {
+  .player-source-selector {
+    display: none;
+  }
+  .player-header {
+    padding: 8px 12px;
+  }
+}
+
+/* ── Indicador de escudo en el player ── */
+.shield-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(76, 175, 80, 0.15);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  color: #4caf50;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.shield-indicator i { font-size: 13px; }
+
+@media (max-width: 768px) {
+  .shield-indicator { display: none; }
+}

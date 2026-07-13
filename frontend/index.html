@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVerse</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/player.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+  <nav id="sidebar">
+    <div class="logo">
+      <span class="logo-icon">▶</span>
+      <span class="logo-text">CineVerse</span>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item active" data-section="home" tabindex="0">
+        <i class="fa fa-home"></i><span>Inicio</span>
+      </li>
+      <li class="nav-item" data-section="search" tabindex="0">
+        <i class="fa fa-search"></i><span>Buscar</span>
+      </li>
+      <li class="nav-item" data-section="providers" tabindex="0">
+        <i class="fa fa-plug"></i><span>Fuentes</span>
+      </li>
+      <li class="nav-item" data-section="settings" tabindex="0">
+        <i class="fa fa-cog"></i><span>Ajustes</span>
+      </li>
+    </ul>
+    <!-- Badge escudo activo -->
+    <div class="active-provider-badge" id="activeBadge" style="display:flex">
+      <i class="fa fa-shield-alt" style="color:#4caf50"></i>
+      <span id="activeBadgeText">Escudo activo</span>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
+  <main id="main-content">
+
+    <!-- ── HOME ── -->
+    <section id="section-home" class="section active">
+      <div id="heroBanner" class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-info" id="heroInfo">
+          <div class="hero-badge">TENDENCIA</div>
+          <h1 id="heroTitle">Cargando...</h1>
+          <p id="heroDesc"></p>
+          <div class="hero-meta" id="heroMeta"></div>
+          <div class="hero-actions">
+            <button class="btn-play" id="heroBtnPlay" tabindex="0">
+              <i class="fa fa-play"></i> Reproducir
+            </button>
+            <button class="btn-info" id="heroBtnInfo" tabindex="0">
+              <i class="fa fa-info-circle"></i> Más info
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="content-rows">
+        <div class="row-section">
+          <h2 class="row-title">🔥 Tendencias</h2>
+          <div class="cards-row" id="rowTrending"></div>
+        </div>
+        <div class="row-section">
+          <h2 class="row-title">⭐ Más Vistas</h2>
+          <div class="cards-row" id="rowPopular"></div>
+        </div>
+        <div class="row-section">
+          <h2 class="row-title">🎬 Estrenos</h2>
+          <div class="cards-row" id="rowLatest"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SEARCH ── -->
+    <section id="section-search" class="section">
+      <div class="section-header"><h1>Buscar</h1></div>
+      <div class="search-bar-wrap">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput"
+               placeholder="Busca películas, series, anime..."
+               tabindex="0" />
+      </div>
+      <div class="cards-grid" id="searchResults"></div>
+    </section>
+
+    <!-- ── PROVIDERS ── -->
+    <section id="section-providers" class="section">
+      <div class="section-header">
+        <h1>Fuentes de Contenido</h1>
+        <p class="subtitle">Selecciona tu proveedor de streaming preferido</p>
+      </div>
+      <!-- Escudo info -->
+      <div class="shield-banner">
+        <i class="fa fa-shield-alt"></i>
+        <div>
+          <strong>Escudo Anti-Anuncios Activo</strong>
+          <p>CineVerse v6 bloquea automáticamente popups, redirects y dominios de publicidad conocidos.</p>
+        </div>
+      </div>
+      <div class="provider-tabs">
+        <button class="tab-btn active" data-tab="latino" tabindex="0">🌎 Latino / Español</button>
+        <button class="tab-btn" data-tab="english" tabindex="0">🇺🇸 Internacional</button>
+        <button class="tab-btn" data-tab="all" tabindex="0">🌐 Todos</button>
+      </div>
+      <div id="providersList" class="providers-grid"></div>
+    </section>
+
+    <!-- ── SETTINGS ── -->
+    <section id="section-settings" class="section">
+      <div class="section-header"><h1>Ajustes</h1></div>
+      <div class="settings-list">
+
+        <div class="settings-group">
+          <h3>API de TMDb</h3>
+          <div class="setting-row">
+            <label>API Key</label>
+            <input type="password" id="tmdbApiKeyInput"
+                   placeholder="Pega tu API Key aquí..." tabindex="0" />
+            <button id="saveApiKey" class="btn-save" tabindex="0">
+              <i class="fa fa-save"></i> Guardar
+            </button>
+          </div>
+          <p class="setting-hint">Obtén tu key gratis en themoviedb.org</p>
+        </div>
+
+        <div class="settings-group">
+          <h3>Fuente de Reproducción Predeterminada</h3>
+          <div class="setting-row">
+            <label>Proveedor</label>
+            <select id="embedProviderSelect" tabindex="0">
+              <option value="vidsrc">VidSrc (Recomendado)</option>
+              <option value="vidsrc2">VidSrc 2 (Espejo)</option>
+              <option value="multiembed">MultiEmbed (Español)</option>
+              <option value="2embed">2Embed</option>
+              <option value="smashystream">SmashyStream (Español)</option>
+            </select>
+            <button id="saveEmbedProvider" class="btn-save" tabindex="0">
+              <i class="fa fa-save"></i> Guardar
+            </button>
+          </div>
+          <p class="setting-hint">Puedes cambiar la fuente en tiempo real desde el reproductor</p>
+        </div>
+
+        <div class="settings-group">
+          <h3>🛡️ Escudo Anti-Popups</h3>
+          <div class="setting-row" style="align-items:flex-start;flex-direction:column;gap:8px">
+            <p class="setting-hint" style="color:#4caf50;font-weight:600">
+              ✅ Activo — Bloqueando popups, redirects y anuncios automáticamente
+            </p>
+            <p class="setting-hint">
+              El escudo intercepta window.open(), bloquea 25+ dominios publicitarios
+              y detecta redirects no deseados del iframe.
+            </p>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Acerca de</h3>
+          <p class="setting-hint">
+            CineVerse v6.0.0 — Smart TV Streaming App<br>
+            Escudo anti-anuncios integrado · Soporte series completo<br>
+            Optimizada para control remoto (D-Pad)
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════ DETAIL MODAL ═══════════════════ -->
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-bg" id="modalBg"></div>
+      <div class="modal-overlay"></div>
+      <button class="modal-close" id="modalClose" tabindex="0">
+        <i class="fa fa-times"></i>
+      </button>
+      <div class="modal-body">
+        <div class="modal-poster" id="modalPoster"></div>
+        <div class="modal-info">
+          <h1 id="modalTitle"></h1>
+          <div class="modal-meta" id="modalMeta"></div>
+          <p id="modalDesc"></p>
+          <div class="modal-actions">
+            <button class="btn-play" id="modalBtnPlay" tabindex="0">
+              <i class="fa fa-play"></i> Reproducir
+            </button>
+            <button class="btn-info" id="modalBtnInfo" tabindex="0">
+              <i class="fa fa-heart"></i> Mi Lista
+            </button>
+          </div>
+          <!-- Selector Temporadas/Episodios (solo series) -->
+          <div id="tvSelector" class="tv-selector hidden">
+            <div class="tv-selector-row">
+              <label>Temporada:</label>
+              <select id="seasonSelect" tabindex="0"></select>
+            </div>
+            <div class="tv-selector-row">
+              <label>Episodio:</label>
+              <select id="episodeSelect" tabindex="0"></select>
+            </div>
+            <button class="btn-play" id="tvBtnPlay" tabindex="0">
+              <i class="fa fa-play"></i> Ver Episodio
+            </button>
+          </div>
+          <div id="lockMessage" class="lock-msg hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ VIDEO PLAYER ═══════════════════ -->
+  <div id="playerOverlay" class="player-overlay hidden">
+    <div class="player-header">
+      <button id="playerClose" tabindex="0">
+        <i class="fa fa-arrow-left"></i> Volver
+      </button>
+      <span id="playerTitle"></span>
+      <div class="player-source-selector">
+        <span>Fuente:</span>
+        <button class="src-btn active" data-src="vidsrc"       tabindex="0">VidSrc</button>
+        <button class="src-btn"        data-src="vidsrc2"      tabindex="0">VidSrc 2</button>
+        <button class="src-btn"        data-src="multiembed"   tabindex="0">Multi</button>
+        <button class="src-btn"        data-src="2embed"       tabindex="0">2Embed</button>
+        <button class="src-btn"        data-src="smashystream" tabindex="0">Smashy</button>
+      </div>
+      <!-- Indicador escudo -->
+      <div class="shield-indicator">
+        <i class="fa fa-shield-alt"></i> Escudo ON
+      </div>
+    </div>
+    <div class="iframe-container">
+      <div class="player-spinner" id="playerSpinner">
+        <div class="spinner"></div>
+        <p>Cargando stream...</p>
+      </div>
+      <!--
+        SANDBOX v6: permisos completos para vidsrc + bloqueo de top-navigation
+        al dominio raíz para evitar que anuncios escapen del iframe
+      -->
+      <iframe
+        id="mainPlayer"
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+        sandbox="allow-forms allow-pointer-lock allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        frameborder="0"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ TOAST ═══════════════════ -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/providers.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
